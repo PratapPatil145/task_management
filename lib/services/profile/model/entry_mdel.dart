@@ -1,0 +1,14 @@
+import 'package:appscrip_task_management/services/profile/model/profile_model.dart';
+
+class ProfileEntryModel {
+  static final ProfileEntryModel _singleton = ProfileEntryModel._internal();
+
+  ProfileEntryModel._internal();
+
+  factory ProfileEntryModel() {
+    return _singleton;
+  }
+
+  clear() {}
+  ProfileModel profileModel = ProfileModel();
+}
