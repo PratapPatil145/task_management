@@ -4,8 +4,8 @@ part 'login_model.g.dart';
 
 @JsonSerializable()
 class LoginModel {
-  final String? id ;
-  final String? token;
+  final dynamic id ;
+  final dynamic token;
 
 
   LoginModel({this.id, this.token, });

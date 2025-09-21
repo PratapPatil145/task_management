@@ -1,8 +1,10 @@
 import 'package:appscrip_task_management/view/utility/constants.dart';
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 
 import 'package:logger/logger.dart';
 
+@injectable
 class DioClient {
   final Dio _dio;
   final Logger _logger = Logger(

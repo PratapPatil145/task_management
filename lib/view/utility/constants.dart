@@ -17,6 +17,7 @@ class Endpoints {
 
   static final String authenticationLogin = "api/login";
   static final String profileUrl = "api/users";
+  static final String registerUrl = "api/register";
   static final String taskUrl = "https://jsonplaceholder.typicode.com/todos/";
 }
 

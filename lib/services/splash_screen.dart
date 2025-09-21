@@ -16,30 +16,11 @@ class _SplashScreenState extends State<SplashScreen>
   late Animation<double> _animation;
   late AnimationController _controller;
 
-  List<Task> tasks = [];
   @override
   void initState() {
     super.initState();
     controllerDefine();
     init();
-    tasks = [
-      Task(
-        title: "Review PR",
-        description: "Review the pull request for bug fixes",
-        dueDate: DateTime.now().add(Duration(days: 2)),
-        priority: "High",
-        status: "In Progress",
-        assignedUser: "Alice",
-      ),
-      Task(
-        title: "Release Update",
-        description: "Release the new app version",
-        dueDate: DateTime.now().add(Duration(days: 5)),
-        priority: "Medium",
-        status: "To-Do",
-        assignedUser: "Bob",
-      ),
-    ];
   }
 
   controllerDefine() {

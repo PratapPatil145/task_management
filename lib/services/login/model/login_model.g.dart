@@ -7,7 +7,7 @@ part of 'login_model.dart';
 // **************************************************************************
 
 LoginModel _$LoginModelFromJson(Map<String, dynamic> json) =>
-    LoginModel(id: json['id'] as String?, token: json['token'] as String?);
+    LoginModel(id: json['id'], token: json['token']);
 
 Map<String, dynamic> _$LoginModelToJson(LoginModel instance) =>
     <String, dynamic>{'id': instance.id, 'token': instance.token};

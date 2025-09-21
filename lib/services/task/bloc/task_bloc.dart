@@ -97,4 +97,84 @@ class TaskBloc {
       TaskListModel();
     }
   }
+
+  updateTask({
+    required String title,
+    required String disc,
+    String? dueDate,
+    String? priority,
+    String? status,
+    String? assignTask,
+  }) async {
+    try {
+      Map<String, dynamic> body = {
+        "title": title,
+        "description": disc,
+        "dueDate": dueDate,
+        "priority": Utils.getBlankIfNull(priority.toString()),
+        "status": Utils.getBlankIfNull(status.toString()),
+        "assignedTask": Utils.getBlankIfNull(assignTask.toString()),
+      };
+      if (await Utils.isNetWorkConnected()) {
+        final response = await DioClient(Dio()).put(
+          Endpoints.taskUrl,
+          data: body,
+          options: Options(headers: {'Accept': 'application/json'}),
+        );
+
+        if (response.statusCode == 200) {
+          Utils.showToast("Task Updated Successfully ..");
+        } else {
+          Utils.showToast("Something Went Wrong.");
+        }
+      } else {
+        Utils.showToast("No Internet Connection");
+        TaskListModel();
+      }
+    } catch (e) {
+      Utils.showToast("Something Went Wrong.");
+
+      TaskListModel();
+    }
+  }
+
+  creteTask({
+    required String title,
+    required String disc,
+    String? dueDate,
+    String? priority,
+    String? status,
+    String? assignTask,
+  }) async {
+    try {
+      Map<String, dynamic> body = {
+        "title": title,
+        "description": disc,
+        "dueDate": dueDate,
+        "priority": Utils.getBlankIfNull(priority.toString()),
+        "status": Utils.getBlankIfNull(status.toString()),
+        "assignedTask": Utils.getBlankIfNull(assignTask.toString()),
+      };
+      if (await Utils.isNetWorkConnected()) {
+        final response = await DioClient(Dio()).post(
+          Endpoints.taskUrl,
+          data: body,
+          options: Options(headers: {'Accept': 'application/json'}),
+        );
+
+        if (response.statusCode == 200) {
+          Utils.showToast("Task Created Successfully ..");
+        } else {
+          Utils.showToast("Something Went Wrong.");
+        }
+      } else {
+        Utils.showToast("No Internet Connection");
+        TaskListModel();
+      }
+    } catch (e) {
+      Utils.showToast("Something Went Wrong.");
+
+      TaskListModel();
+    }
+  }
 }

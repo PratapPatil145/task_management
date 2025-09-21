@@ -13,104 +13,6 @@ import 'package:appscrip_task_management/view/utility/constant_color.dart';
 import 'package:appscrip_task_management/view/utility/utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
-class Task {
-  final String title;
-  final String description;
-  final DateTime dueDate;
-  final String priority;
-  final String status;
-  final String assignedUser;
-
-  Task({
-    required this.title,
-    required this.description,
-    required this.dueDate,
-    required this.priority,
-    required this.status,
-    required this.assignedUser,
-  });
-}
-
-List<String> userList = ["Alice", "Bob", "Charlie"];
-
-class TaskListPage extends StatelessWidget {
-  final List<Task> tasks;
-
-  TaskListPage({required this.tasks});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: SafeArea(
-        child: Container(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
-          ),
-          height: MediaQuery.of(context).size.height,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: <Color>[Colors.blue.shade100, Colors.yellow.shade300],
-            ),
-          ),
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(
-                  "Tasks",
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
-                ),
-              ),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: tasks.length,
-                  itemBuilder: (context, index) {
-                    final task = tasks[index];
-                    return Card(
-                      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: ListTile(
-                        title: Text(task.title),
-                        subtitle: Text(
-                          '${task.description}\nDue: ${task.dueDate.toLocal()}',
-                        ),
-                        trailing: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text('Priority: ${task.priority}'),
-                            Text('Status: ${task.status}'),
-                          ],
-                        ),
-                        onTap: () {
-                          // Navigate to edit page
-                        },
-                        onLongPress: () {
-                          // Delete Task
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.all(16),
-                child: ElevatedButton(
-                  onPressed: () {
-                    // Navigate to TaskFormPage for creation
-                  },
-                  child: Text("Add New Task"),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class TaskMainList extends StatefulWidget {
   const TaskMainList({super.key});
 
@@ -341,11 +243,7 @@ class _TaskMainListState extends State<TaskMainList> {
   singleItem(Result model, int index) {
     return InkWell(
       onTap: () async {
-        deleteEditBottomSheet(context, model.id.toString());
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(builder: (context) => TaskFormPage()),
-        // );
+        deleteEditBottomSheet(context, model.id.toString(), model);
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -439,7 +337,11 @@ class _TaskMainListState extends State<TaskMainList> {
     );
   }
 
-  void deleteEditBottomSheet(BuildContext context, String taskID) {
+  void deleteEditBottomSheet(
+    BuildContext context,
+    String taskID,
+    Result model,
+  ) {
     showModalBottomSheet(
       backgroundColor: Colors.transparent,
       context: context,
@@ -482,7 +384,16 @@ class _TaskMainListState extends State<TaskMainList> {
                                 child: Column(
                                   children: [
                                     InkWell(
-                                      onTap: () {},
+                                      onTap: () {
+                                        Navigator.pop(context);
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                TaskFormPage(update: false),
+                                          ),
+                                        );
+                                      },
                                       child: Row(
                                         children: [
                                           Expanded(
@@ -507,7 +418,18 @@ class _TaskMainListState extends State<TaskMainList> {
                                       child: Divider(),
                                     ),
                                     InkWell(
-                                      onTap: () {},
+                                      onTap: () {
+                                        Navigator.pop(context);
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => TaskFormPage(
+                                              model: model,
+                                              update: true,
+                                            ),
+                                          ),
+                                        );
+                                      },
                                       child: Row(
                                         children: [
                                           Expanded(
@@ -628,7 +550,14 @@ class _TaskMainListState extends State<TaskMainList> {
                     color: Colors.red,
                   ),
                   SizedBox(height: Utils.getSize(10)),
-                  Wrap(children: [CommonText(text: "", fontSize: 14)]),
+                  Wrap(
+                    children: [
+                      CommonText(
+                        text: "Do you want to Delete the task",
+                        fontSize: 14,
+                      ),
+                    ],
+                  ),
                   SizedBox(height: Utils.getSize(10)),
                   Row(
                     children: [

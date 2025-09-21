@@ -30,6 +30,7 @@ extension GetItInjectableX on _i174.GetIt {
     final registerModule = _$RegisterModule();
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
     gh.lazySingleton<_i117.AuthBloc>(() => _i117.AuthBloc());
+    gh.factory<_i291.DioClient>(() => _i291.DioClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i869.AuthRepository>(
       () => _i869.AuthRepository(gh<_i291.DioClient>()),
     );

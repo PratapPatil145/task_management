@@ -9,6 +9,10 @@ class ProfileEntryModel {
     return _singleton;
   }
 
-  clear() {}
+  clear() {
+    regSuccess = false;
+  }
+
   ProfileModel profileModel = ProfileModel();
+  bool regSuccess = false;
 }
